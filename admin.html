@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://mobtker.github.io/admin.html">
+<meta property="og:url" content="https://mobtker.github.io/admin.html">
+<title>لوحة تحكم مركز المبتكرون</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f4f1e8;color:#173b3a;line-height:1.7}
+  header{background:#0d4f4a;color:#fff;padding:18px 16px;text-align:center;border-bottom:4px solid #c9a227}
+  header h1{margin:0;font-size:1.35rem}
+  header p{margin:4px 0 0;color:#f3e5b8}
+  main{max-width:880px;margin:0 auto;padding:16px}
+  .card{background:#fff;border:1px solid #ddd3b8;border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  h2{margin-top:0;color:#0d4f4a;font-size:1.15rem}
+  label{display:block;font-weight:bold;margin:10px 0 4px}
+  input[type=email],input[type=password],input[type=text],input[type=number],textarea,select{width:100%;padding:10px;border:1px solid #b9c4c2;border-radius:8px;font:inherit;background:#fff}
+  textarea{min-height:70px}
+  button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:10px 18px;background:#0d4f4a;color:#fff;font-weight:bold}
+  button:hover{background:#0a3d39}
+  button.gold{background:#c9a227;color:#173b3a}
+  button.danger{background:#b3261e}
+  button.ghost{background:#e8e2cf;color:#173b3a}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .row>*{flex:1}
+  .msg{padding:10px 14px;border-radius:8px;margin:12px 0;display:none}
+  .msg.ok{display:block;background:#e2f2e4;border:1px solid #7fb98a}
+  .msg.err{display:block;background:#fbe7e5;border:1px solid #e0a49f}
+  .msg.warn{display:block;background:#fdf3d7;border:1px solid #d9bd6a}
+  .item{border:1px solid #e3dcc4;border-radius:10px;padding:12px;margin:10px 0;background:#fcfaf3}
+  .item .meta{color:#666;font-size:.9rem}
+  .hidden{display:none!important}
+  .check{display:flex;gap:8px;align-items:center;font-weight:bold;margin-top:12px}
+  .check input{width:auto}
+  small{color:#666}
+</style>
+</head>
+<body>
+<header>
+  <h1>لوحة تحكم مركز المبتكرون للإنترنت والخدمات العلمية</h1>
+  <p>إدارة أخبار الشريط الإخباري والإعلانات — الدخول للأدمن فقط</p>
+  <p><a href="https://mobtker.github.io/" style="color:#fff;font-weight:bold">فتح موقع المركز: mobtker.github.io</a></p>
+</header>
+<main>
+  <div id="configWarn" class="msg warn hidden">
+    إعدادات Firebase لم تُستبدل بعد في ملف <b>firebase-config.js</b>، لذلك الدخول والحفظ معطّلان مؤقتاً.
+    أكمل خطوات دليل النشر أولاً، والموقع نفسه يعمل بمحتواه الحالي دون أي مشكلة.
+  </div>
+
+  <section class="card" id="loginCard">
+    <h2>دخول الأدمن</h2>
+    <form id="loginForm">
+      <label for="email">البريد الإلكتروني</label>
+      <input type="email" id="email" value="mobtker@gmail.com" autocomplete="username" required>
+      <label for="password">كلمة المرور</label>
+      <input type="password" id="password" autocomplete="current-password" required>
+      <p><button type="submit" style="width:100%">دخول</button></p>
+      <small>الدخول مسموح لبريد الأدمن وحده. كلمة المرور تُكتب هنا في الصفحة فقط ولا تُرسل لأحد.</small>
+    </form>
+    <div id="loginMsg" class="msg"></div>
+  </section>
+
+  <section id="panel" class="hidden">
+    <div class="card">
+      <div class="row" style="align-items:center">
+        <div>مسجل الدخول: <b id="who"></b></div>
+        <div style="flex:0"><button class="ghost" id="logoutBtn" type="button">تسجيل الخروج</button></div>
+      </div>
+      <div id="panelMsg" class="msg"></div>
+      <p><small>ما تحفظه هنا يظهر في الشريط الإخباري أعلى الموقع. الإعلانات تظهر أول الشريط، ثم أخبار الشريط، مرتبة برقم الترتيب. النص العربي إلزامي، والإنجليزي والفرنسي اختياريان (إن تُركا ظهر العربي في كل اللغات).</small></p>
+    </div>
+
+    <div class="card">
+      <h2 id="formTitle">إضافة عنصر جديد</h2>
+      <form id="itemForm">
+        <input type="hidden" id="fId">
+        <label for="fType">النوع</label>
+        <select id="fType">
+          <option value="ticker">خبر في الشريط الإخباري</option>
+          <option value="announcements">إعلان (يظهر أول الشريط)</option>
+        </select>
+        <label for="fLabel">المسمى (اختياري، يظهر قبل النص)</label>
+        <input type="text" id="fLabel" placeholder="مثال: جديد">
+        <label for="fTextAr">النص بالعربية *</label>
+        <textarea id="fTextAr" required placeholder="اكتب نص الخبر أو الإعلان"></textarea>
+        <label for="fTextEn">النص بالإنجليزية (اختياري)</label>
+        <textarea id="fTextEn" dir="ltr"></textarea>
+        <label for="fTextFr">النص بالفرنسية (اختياري)</label>
+        <textarea id="fTextFr" dir="ltr"></textarea>
+        <label for="fOrder">رقم الترتيب (الأصغر يظهر أولاً)</label>
+        <input type="number" id="fOrder" value="1" min="0" step="1">
+        <label class="check"><input type="checkbox" id="fActive" checked> ظاهر في الموقع</label>
+        <p class="row">
+          <button type="submit">حفظ</button>
+          <button type="button" class="ghost" id="resetBtn">إلغاء التعديل / جديد</button>
+        </p>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>الإعلانات الحالية</h2>
+      <div id="annList"><small>لا توجد إعلانات بعد.</small></div>
+    </div>
+    <div class="card">
+      <h2>أخبار الشريط الحالية</h2>
+      <div id="tickerList"><small>لا توجد أخبار مضافة من اللوحة بعد؛ الشريط يعرض أخباره الافتراضية.</small></div>
+    </div>
+  </section>
+</main>
+
+<script src="firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+<script>
+(function(){
+  "use strict";
+  var cfg = window.MOBTKERON_FIREBASE_CONFIG || {};
+  var ADMIN = (window.MOBTKERON_ADMIN_EMAIL || "mobtker@gmail.com").toLowerCase();
+  var configured = cfg.apiKey && cfg.apiKey.indexOf("REPLACE_") !== 0 &&
+                   cfg.databaseURL && cfg.databaseURL.indexOf("REPLACE_") === -1;
+  var $ = function(id){ return document.getElementById(id); };
+  function show(el, text, kind){ el.textContent = text; el.className = "msg " + kind; }
+  if(!configured){ $("configWarn").classList.remove("hidden"); }
+  if(typeof firebase === "undefined"){
+    show($("loginMsg"), "تعذر تحميل مكتبات Firebase. تحقق من الاتصال بالإنترنت ثم حدّث الصفحة.", "err");
+    return;
+  }
+  if(configured){ firebase.initializeApp(cfg); }
+  var auth = configured ? firebase.auth() : null;
+  var db = configured ? firebase.database() : null;
+  var cache = { ticker:{}, announcements:{} };
+
+  $("loginForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    if(!configured){
+      show($("loginMsg"), "إعدادات Firebase لم تُستبدل بعد في firebase-config.js. أكمل خطوات دليل النشر ثم حاول.", "warn");
+      return;
+    }
+    var email = $("email").value.trim().toLowerCase();
+    if(email !== ADMIN){
+      show($("loginMsg"), "الدخول مسموح لبريد الأدمن وحده: " + ADMIN, "err");
+      return;
+    }
+    auth.signInWithEmailAndPassword(email, $("password").value).then(function(){
+      $("password").value = "";
+    }).catch(function(err){
+      show($("loginMsg"), "فشل الدخول: " + err.message, "err");
+    });
+  });
+
+  $("logoutBtn").addEventListener("click", function(){ if(auth) auth.signOut(); });
+
+  function esc(s){ return String(s||"").replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+  function renderList(type, elId, emptyText){
+    var items = Object.keys(cache[type]).map(function(id){
+      var it = cache[type][id] || {}; it._id = id; return it;
+    }).sort(function(a,b){ return (a.order||0) - (b.order||0); });
+    var el = $(elId);
+    if(!items.length){ el.innerHTML = "<small>" + esc(emptyText) + "</small>"; return; }
+    el.innerHTML = items.map(function(it){
+      return '<div class="item"><div>' + (it.label ? "<b>" + esc(it.label) + ":</b> " : "") +
+        esc(it.textAr) + '</div><div class="meta">الترتيب: ' + esc(it.order) +
+        " — " + (it.active === false ? "مخفي" : "ظاهر") + '</div>' +
+        '<p class="row"><button type="button" class="gold" data-edit="' + type + ":" + it._id + '">تعديل</button>' +
+        '<button type="button" class="danger" data-del="' + type + ":" + it._id + '">حذف</button></p></div>';
+    }).join("");
+  }
+  function renderAll(){
+    renderList("announcements", "annList", "لا توجد إعلانات بعد.");
+    renderList("ticker", "tickerList", "لا توجد أخبار مضافة من اللوحة بعد؛ الشريط يعرض أخباره الافتراضية.");
+  }
+
+  function resetForm(){
+    $("itemForm").reset(); $("fId").value = ""; $("fOrder").value = 1; $("fActive").checked = true;
+    $("formTitle").textContent = "إضافة عنصر جديد";
+  }
+  $("resetBtn").addEventListener("click", resetForm);
+
+  $("itemForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    if(!db) return;
+    var type = $("fType").value, id = $("fId").value;
+    var data = {
+      label: $("fLabel").value.trim(),
+      textAr: $("fTextAr").value.trim(),
+      textEn: $("fTextEn").value.trim(),
+      textFr: $("fTextFr").value.trim(),
+      order: parseInt($("fOrder").value, 10) || 0,
+      active: $("fActive").checked,
+      updatedAt: Date.now()
+    };
+    if(!data.textAr){ show($("panelMsg"), "النص بالعربية إلزامي.", "err"); return; }
+    var ref = id ? db.ref("content/" + type + "/" + id) : db.ref("content/" + type).push();
+    ref.set(data).then(function(){
+      show($("panelMsg"), "تم الحفظ. حدّث صفحة الموقع لترى النتيجة في الشريط.", "ok");
+      resetForm();
+    }).catch(function(err){
+      show($("panelMsg"), "فشل الحفظ: " + err.message, "err");
+    });
+  });
+
+  document.addEventListener("click", function(e){
+    var ed = e.target.closest("[data-edit]"), del = e.target.closest("[data-del]");
+    if(ed){
+      var p = ed.getAttribute("data-edit").split(":"), it = cache[p[0]][p[1]] || {};
+      $("fType").value = p[0]; $("fId").value = p[1];
+      $("fLabel").value = it.label || ""; $("fTextAr").value = it.textAr || "";
+      $("fTextEn").value = it.textEn || ""; $("fTextFr").value = it.textFr || "";
+      $("fOrder").value = it.order || 0; $("fActive").checked = it.active !== false;
+      $("formTitle").textContent = "تعديل عنصر";
+      window.scrollTo({top:0, behavior:"smooth"});
+    }
+    if(del && db){
+      var q = del.getAttribute("data-del").split(":");
+      if(confirm("حذف هذا العنصر نهائياً؟")){
+        db.ref("content/" + q[0] + "/" + q[1]).remove().then(function(){
+          show($("panelMsg"), "تم الحذف.", "ok");
+        }).catch(function(err){ show($("panelMsg"), "فشل الحذف: " + err.message, "err"); });
+      }
+    }
+  });
+
+  if(auth){
+    auth.onAuthStateChanged(function(user){
+      if(user && (user.email || "").toLowerCase() === ADMIN){
+        $("loginCard").classList.add("hidden");
+        $("panel").classList.remove("hidden");
+        $("who").textContent = user.email;
+        ["ticker","announcements"].forEach(function(type){
+          db.ref("content/" + type).on("value", function(snap){
+            cache[type] = snap.val() || {}; renderAll();
+          }, function(err){ show($("panelMsg"), "تعذر قراءة المحتوى: " + err.message, "err"); });
+        });
+      } else {
+        if(user){ auth.signOut(); show($("loginMsg"), "هذا البريد ليس بريد الأدمن، تم تسجيل الخروج.", "err"); }
+        $("loginCard").classList.remove("hidden");
+        $("panel").classList.add("hidden");
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>

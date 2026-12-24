@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+
+# موقع مركز المبتكرون على الجذر، ومنصة نور الإيمان على /noureleman/ من مستودع منفصل.
+# لا تحجب /noureleman/ هنا.
+Sitemap: https://mobtker.github.io/sitemap.xml

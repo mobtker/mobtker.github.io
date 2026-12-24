@@ -1,0 +1,1 @@
+{"rules":{"content":{".read":true,".write":"auth != null && auth.token.email === 'mobtker@gmail.com'","announcements":{".indexOn":["order"]},"ticker":{".indexOn":["order"]}}}}
