@@ -52,14 +52,8 @@
 
   <section class="card" id="loginCard">
     <h2>دخول الأدمن</h2>
-    <form id="loginForm">
-      <label for="email">البريد الإلكتروني</label>
-      <input type="email" id="email" value="mobtker@gmail.com" autocomplete="username" required>
-      <label for="password">كلمة المرور</label>
-      <input type="password" id="password" autocomplete="current-password" required>
-      <p><button type="submit" style="width:100%">دخول</button></p>
-      <small>الدخول مسموح لبريد الأدمن وحده. كلمة المرور تُكتب هنا في الصفحة فقط ولا تُرسل لأحد.</small>
-    </form>
+    <p><button type="button" id="googleLogin" style="width:100%">الدخول بحساب جوجل</button></p>
+    <small>الدخول مسموح لبريد الأدمن وحده: mobtker@gmail.com. اختر هذا الحساب تحديداً في نافذة جوجل.</small>
     <div id="loginMsg" class="msg"></div>
   </section>
 
@@ -134,20 +128,14 @@
   var db = configured ? firebase.database() : null;
   var cache = { ticker:{}, announcements:{} };
 
-  $("loginForm").addEventListener("submit", function(e){
-    e.preventDefault();
+  $("googleLogin").addEventListener("click", function(){
     if(!configured){
       show($("loginMsg"), "إعدادات Firebase لم تُستبدل بعد في firebase-config.js. أكمل خطوات دليل النشر ثم حاول.", "warn");
       return;
     }
-    var email = $("email").value.trim().toLowerCase();
-    if(email !== ADMIN){
-      show($("loginMsg"), "الدخول مسموح لبريد الأدمن وحده: " + ADMIN, "err");
-      return;
-    }
-    auth.signInWithEmailAndPassword(email, $("password").value).then(function(){
-      $("password").value = "";
-    }).catch(function(err){
+    var provider = new firebase.auth.GoogleAuthProvider();
+    provider.setCustomParameters({login_hint: ADMIN});
+    auth.signInWithPopup(provider).catch(function(err){
       show($("loginMsg"), "فشل الدخول: " + err.message, "err");
     });
   });
