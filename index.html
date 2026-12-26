@@ -1235,7 +1235,9 @@ route();
 /* ساعة حية بتوقيت القاهرة وعداد زوار واحد.
    عند ربط Firebase في firebase-config.js يزيد العداد المركزي visitors/count
    مرة واحدة لكل جلسة ويعرض المجموع، بلا IP وبلا أسماء.
-   قبل الربط يعرض زيارات هذا الجهاز فقط ويسميها بذلك صراحة. */
+   وقبل ربط Firebase يعدّ الزوار فعلياً عبر عداد مركزي خارجي مرة واحدة
+   لكل جلسة من أي جهاز، بلا IP وبلا أسماء، فإن تعذر الاتصال به عرض
+   زيارات هذا الجهاز وسماها بذلك صراحة. */
 (function(){
   var L={
     ar:{clock:"الآن في القاهرة",visitors:"عدد الزوار",local:"زياراتك على هذا الجهاز",locale:"ar-EG"},
@@ -1275,9 +1277,23 @@ route();
     }catch(e){ localCount=1; }
     renderCount();
   }
+  function centralVisit(){
+    /* عداد مركزي فعلي لكل زوار الموقع من كل الأجهزة، مرة لكل جلسة */
+    var counted=false;
+    try{counted=!!sessionStorage.getItem("mobtkeron-counted");}catch(e){}
+    var endpoint="https://abacus.jasoncameron.dev/"+(counted?"get":"hit")+"/mobtkeron-center-nasrcity/visitors";
+    fetch(endpoint).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+    .then(function(d){
+      if(!d||typeof d.value!=="number")throw new Error("bad counter");
+      central=d.value;
+      try{sessionStorage.setItem("mobtkeron-counted","1");}catch(e){}
+      renderCount();
+    }).catch(function(){localVisit();});
+  }
   try{
     var cfg=window.MOBTKERON_FIREBASE_CONFIG||{}, url=cfg.databaseURL||"";
-    if(!url||url.indexOf("REPLACE_")!==-1||typeof fetch!=="function"){localVisit();return;}
+    if(typeof fetch!=="function"){localVisit();return;}
+    if(!url||url.indexOf("REPLACE_")!==-1){centralVisit();return;}
     var base=url.replace(/\/+$/,"")+"/visitors/count.json";
     fetch(base).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
     .then(function(cur){
