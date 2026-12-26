@@ -1280,13 +1280,16 @@ route();
   function centralVisit(){
     /* عداد مركزي فعلي لكل زوار الموقع من كل الأجهزة، مرة لكل جلسة */
     var counted=false;
-    try{counted=!!sessionStorage.getItem("mobtkeron-counted");}catch(e){}
-    var endpoint="https://abacus.jasoncameron.dev/"+(counted?"get":"hit")+"/mobtkeron-center-nasrcity/visitors";
-    fetch(endpoint).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+    try{counted=!!sessionStorage.getItem("mobtkeron-central-counted");}catch(e){}
+    function call(action){
+      return fetch("https://abacus.jasoncameron.dev/"+action+"/mobtkeron-center-nasrcity/visitors")
+        .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});
+    }
+    (counted?call("get").catch(function(){return call("hit");}):call("hit"))
     .then(function(d){
       if(!d||typeof d.value!=="number")throw new Error("bad counter");
       central=d.value;
-      try{sessionStorage.setItem("mobtkeron-counted","1");}catch(e){}
+      try{sessionStorage.setItem("mobtkeron-central-counted","1");}catch(e){}
       renderCount();
     }).catch(function(){localVisit();});
   }
