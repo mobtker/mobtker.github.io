@@ -317,6 +317,12 @@ html[dir="ltr"] .hero-contact p{text-align:left}
 .our-sites-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .our-sites-btns a{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:6px 12px;border-radius:999px;background:var(--teal);color:#fff;font-weight:700;font-size:.86rem;line-height:1.2;white-space:nowrap;text-decoration:none}.our-sites-btns a .ic{font-size:1rem;line-height:1}
 .our-sites-btns a:hover{background:var(--gold);color:#123}
+
+.hero-location{margin-top:14px;background:rgba(255,255,255,.08);border:1px solid rgba(207,232,220,.35);border-radius:14px;padding:12px 14px}
+.hero-location p{margin:0 0 10px;color:#eaf6f0;font-weight:700;line-height:1.7}
+.hero-location-btns{display:flex;flex-wrap:wrap;gap:8px}
+.hero-location-btns a{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:7px 14px;border-radius:999px;background:var(--gold);color:#123;font-weight:800;font-size:.9rem;white-space:nowrap;text-decoration:none}
+.hero-location-btns a.dir{background:#fff;color:var(--teal)}
 </style>
 </head>
 <body>
@@ -368,6 +374,13 @@ html[dir="ltr"] .hero-contact p{text-align:left}
      <div class="hero-actions">
       <a class="btn btn-wa" href="#order" data-page-link="order">أرسل طلبك الآن</a>
       <a class="btn btn-gold" href="#services" data-page-link="services">تصفح الخدمات</a>
+     </div>
+     <div class="hero-location" aria-label="لوكيشن المركز">
+      <p>📍 لوكيشن المركز: 137 شارع مصطفى النحاس، الحي الثامن، مدينة نصر، القاهرة (برج النحاس، الدور الأول علوي)</p>
+      <div class="hero-location-btns">
+       <a href="https://www.google.com/maps/search/?api=1&amp;query=30.055537,31.356756" target="_blank" rel="noopener"><span aria-hidden="true">🗺️</span>افتح اللوكيشن على الخريطة</a>
+       <a class="dir" href="https://www.google.com/maps/dir/?api=1&amp;destination=30.055537,31.356756" target="_blank" rel="noopener"><span aria-hidden="true">🧭</span>الاتجاهات إلى المركز</a>
+      </div>
      </div>
     </div>
     <div class="hero-side"><figure class="hero-fig">
@@ -752,6 +765,8 @@ var T={
 "فيسبوك:":["Facebook:","Facebook :"],
 "شارك الموقع":["Share the site","Partager le site"],
 "مواقعنا":["Our sites","Nos sites"],
+"افتح اللوكيشن على الخريطة":["Open location on the map","Ouvrir l’emplacement sur la carte"],
+"الاتجاهات إلى المركز":["Directions to the center","Itinéraire vers le centre"],
 "نور الإيمان للمسابقات":["Nour Al-Iman Quizzes","Quiz Nour Al-Iman"],
 "دليل قفادة":["Gofada Directory","Annuaire de Gofada"],
 "سوق قفادة الإلكتروني":["Gofada Online Market","Marché en ligne de Gofada"],
