@@ -329,6 +329,13 @@ html[dir="ltr"] .hero-contact p{text-align:left}
 
 html[dir="ltr"] h1{white-space:normal;overflow-wrap:break-word;font-size:clamp(1.5rem,4.5vw,2.6rem);line-height:1.25}
 html[dir="ltr"] .brand-name{white-space:normal}
+
+.btn,.page-nav-in button,.page-nav-in a{border-radius:999px!important;white-space:nowrap}
+.page-nav-in{display:flex;flex-wrap:wrap;gap:8px}
+.page-nav-in>*{flex:1 1 140px}
+.hero-actions .btn,.detail-actions .btn,.card-actions .btn,.contact-grid .btn,.fixedbar .btn{flex:1 1 0}
+.btn .bic{font-size:1.05em;line-height:1}
+@media(max-width:620px){.page-nav-in>*{flex:1 1 30%}.btn{white-space:normal}}
 </style>
 </head>
 <body>
@@ -1360,6 +1367,14 @@ route();
         });
     }).catch(function(){localVisit();});
   }catch(e){localVisit();}
+})();
+</script>
+
+<script>
+(function(){var map=[["واتساب","💬"],["اطلب","📝"],["أرسل","📨"],["إرسال","📨"],["تصفح","🗂️"],["الخدمات","🗂️"],["الرئيسية","🏠"],["كيف يعمل","🧭"],["الأسئلة","❓"],["تواصل","📍"],["اتصال","📞"],["خريطة","🗺️"],["فيسبوك","📘"],["إيميل","✉️"],["نسخ","📋"],["مشاركة","🔗"],["مسح","🧹"],["اسأل","💬"],["تثبيت","📱"],["الموقع الحالي","🌐"],["رجوع","↩️"],["عودة","↩️"],["فتح","↗️"],["WhatsApp","💬"],["Order","📝"],["Send","📨"],["Browse","🗂️"],["Services","🗂️"],["Home","🏠"],["How","🧭"],["FAQ","❓"],["Contact","📍"],["Call","📞"],["Map","🗺️"],["Facebook","📘"],["Email","✉️"],["Copy","📋"],["Share","🔗"],["Clear","🧹"],["Ask","💬"],["Install","📱"],["Back","↩️"],["Open","↗️"],["Envoyer","📨"],["Parcourir","🗂️"],["Accueil","🏠"],["Comment","🧭"],["Questions","❓"],["Appeler","📞"],["Carte","🗺️"],["Copier","📋"],["Partager","🔗"],["Effacer","🧹"],["Demander","💬"],["Installer","📱"],["Retour","↩️"],["Ouvrir","↗️"]];
+function iconFor(t){for(var i=0;i<map.length;i++){if(t.indexOf(map[i][0])>-1)return map[i][1]}return "🔘"}
+function decorate(){document.querySelectorAll(".btn,.page-nav-in button,.page-nav-in a").forEach(function(b){if(b.querySelector(".bic"))return;var t=(b.textContent||"").trim();if(!t)return;var sp=document.createElement("span");sp.className="bic";sp.setAttribute("aria-hidden","true");sp.textContent=iconFor(t);b.insertBefore(sp,b.firstChild)})}
+decorate();new MutationObserver(function(){decorate()}).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
 </body>
